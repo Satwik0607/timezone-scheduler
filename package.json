@@ -9,6 +9,7 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "geist": "^1.10.0",
     "luxon": "^3.7.2",
     "next": "16.5.3",
     "react": "19.3.1",
