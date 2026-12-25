@@ -2,27 +2,60 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 export default function CreateRoomPage() {
+  const router = useRouter();
+
   const [title, setTitle] = useState("");
   const [dateStart, setDateStart] = useState("");
   const [dateEnd, setDateEnd] = useState("");
   const [meetingLength, setMeetingLength] = useState(30);
   const [workStart, setWorkStart] = useState(9);
   const [workEnd, setWorkEnd] = useState(18);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
-  function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    const payload = {
-      title,
-      dateStart,
-      dateEnd,
-      meetingLength,
-      workStart,
-      workEnd,
-    };
-    console.log("Form payload:", payload);
-    alert("Form captured! Check the browser console for the payload.");
+    setError(null);
+    setSubmitting(true);
+
+    try {
+      // Auto-detect the host's timezone from the browser. The server cannot
+      // know this — only the browser knows where the user is.
+      const hostTimezone =
+        Intl.DateTimeFormat().resolvedOptions().timeZone ?? "UTC";
+
+      const res = await fetch("/api/rooms", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          title,
+          dateStart,
+          dateEnd,
+          meetingLength,
+          workStart,
+          workEnd,
+          hostTimezone,
+        }),
+      });
+
+      const json = await res.json();
+
+      if (!res.ok) {
+        setError(json.error ?? "Something went wrong");
+        setSubmitting(false);
+        return;
+      }
+
+      // Navigate to the new room page. `router.push` is a client-side
+      // navigation — no full page reload.
+      router.push(`/room/${json.room.id}`);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Network error");
+      setSubmitting(false);
+    }
   }
 
   return (
@@ -148,13 +181,20 @@ export default function CreateRoomPage() {
             </div>
           </div>
 
+          {error && (
+            <div className="rounded-md border border-accent bg-accent/10 px-4 py-3 text-sm text-accent">
+              {error}
+            </div>
+          )}
+
           {/* Submit */}
           <div className="pt-4 flex items-center gap-4">
             <button
               type="submit"
-              className="rounded-md bg-accent px-6 py-3 text-sm font-semibold text-white hover:bg-accent-hover transition-colors"
+              disabled={submitting}
+              className="rounded-md bg-accent px-6 py-3 text-sm font-semibold text-white hover:bg-accent-hover transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              Create room
+              {submitting ? "Creating..." : "Create room"}
             </button>
             <span className="font-mono text-xs text-muted">
               No login required
