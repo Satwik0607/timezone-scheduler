@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { DateTime } from "luxon";
 import {
@@ -81,11 +81,13 @@ export default async function ResultsPage({
   }
 
   return (
-    <ResultsView
-      room={room}
-      participantCount={participants.length}
-      overlapWindows={overlapWindows}
-      heatmap={heatmap}
-    />
+    <Suspense fallback={<div className="p-8 text-muted">Loading results...</div>}>
+      <ResultsView
+        room={room}
+        participantCount={participants.length}
+        overlapWindows={overlapWindows}
+        heatmap={heatmap}
+      />
+    </Suspense>
   );
 }

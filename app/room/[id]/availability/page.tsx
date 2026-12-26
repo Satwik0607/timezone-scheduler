@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { notFound, redirect } from "next/navigation";
 import {
   getRoomById,
@@ -35,10 +36,12 @@ export default async function AvailabilityPage({
   const initialAvailability = await getAvailabilityByParticipantId(pid);
 
   return (
-    <AvailabilityGrid
-      room={room}
-      participant={participant}
-      initialAvailability={initialAvailability}
-    />
+    <Suspense fallback={<div className="p-8 text-muted">Loading availability...</div>}>
+      <AvailabilityGrid
+        room={room}
+        participant={participant}
+        initialAvailability={initialAvailability}
+      />
+    </Suspense>
   );
 }
