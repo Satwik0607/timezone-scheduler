@@ -102,6 +102,16 @@ export default async function RoomPage({
           </p>
         </div>
 
+                {/* Results CTA */}
+        <div className="mb-12">
+          <Link
+            href={`/room/${room.id}/results`}
+            className="inline-block rounded-md border border-ink px-6 py-3 text-sm font-semibold hover:bg-ink hover:text-paper transition-colors"
+          >
+            View overlap results
+          </Link>
+        </div>
+
         {/* Participants */}
         <div>
           <h2 className="font-serif text-2xl mb-4">
