@@ -76,3 +76,33 @@ export async function createParticipant(
   }
   return data as ParticipantRow;
 }
+
+export async function getParticipantById(
+  id: string
+): Promise<ParticipantRow | null> {
+  const { data, error } = await supabase
+    .from("participants")
+    .select("*")
+    .eq("id", id)
+    .maybeSingle();
+
+  if (error) {
+    throw new Error(`Failed to fetch participant: ${error.message}`);
+  }
+  return data as ParticipantRow | null;
+}
+
+export async function getAvailabilityByParticipantId(
+  participantId: string
+): Promise<AvailabilityWindowRow[]> {
+  const { data, error } = await supabase
+    .from("availability_windows")
+    .select("*")
+    .eq("participant_id", participantId)
+    .order("start_utc", { ascending: true });
+
+  if (error) {
+    throw new Error(`Failed to fetch availability: ${error.message}`);
+  }
+  return (data ?? []) as AvailabilityWindowRow[];
+}

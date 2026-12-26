@@ -1,39 +1,44 @@
-import Link from "next/link";
+import { notFound, redirect } from "next/navigation";
+import {
+  getRoomById,
+  getParticipantById,
+  getAvailabilityByParticipantId,
+} from "@/lib/db";
+import AvailabilityGrid from "./availability-grid";
 
 export const instant = false;
 
 export default async function AvailabilityPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ id: string }>;
+  searchParams: Promise<{ pid?: string }>;
 }) {
   const { id } = await params;
+  const { pid } = await searchParams;
+
+  if (!pid) {
+    redirect(`/room/${id}/join`);
+  }
+
+  const room = await getRoomById(id);
+  if (!room) {
+    notFound();
+  }
+
+  const participant = await getParticipantById(pid);
+  if (!participant || participant.room_id !== id) {
+    redirect(`/room/${id}/join`);
+  }
+
+  const initialAvailability = await getAvailabilityByParticipantId(pid);
 
   return (
-    <main className="min-h-screen bg-paper text-ink">
-      <header className="border-b border-border">
-        <div className="mx-auto max-w-3xl px-6 py-4 flex items-center justify-between">
-          <Link
-            href={`/room/${id}`}
-            className="font-mono text-xs uppercase tracking-widest text-muted hover:text-ink transition-colors"
-          >
-            ← Room
-          </Link>
-          <span className="font-mono text-xs uppercase tracking-widest text-muted">
-            Availability
-          </span>
-        </div>
-      </header>
-
-      <section className="mx-auto max-w-3xl px-6 py-16">
-        <h1 className="font-serif text-4xl md:text-5xl tracking-tight mb-3">
-          Mark your availability
-        </h1>
-        <p className="text-muted">
-          The availability grid is coming in the next step. You have joined the
-          room — check the room page to see yourself in the participant list.
-        </p>
-      </section>
-    </main>
+    <AvailabilityGrid
+      room={room}
+      participant={participant}
+      initialAvailability={initialAvailability}
+    />
   );
 }

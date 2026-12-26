@@ -38,7 +38,7 @@ export default function JoinForm() {
         return;
       }
 
-      router.push(`/room/${params.id}/availability`);
+      router.push(`/room/${params.id}/availability?pid=${json.participant.id}`);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Network error");
       setSubmitting(false);
