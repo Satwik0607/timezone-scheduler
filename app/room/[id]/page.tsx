@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getRoomById, getParticipantsByRoomId } from "@/lib/db";
 
-export const dynamic = "force-dynamic";
+export const instant = false;
 
 export default async function RoomPage({
   params,

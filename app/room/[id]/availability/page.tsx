@@ -6,7 +6,7 @@ import {
 } from "@/lib/db";
 import AvailabilityGrid from "./availability-grid";
 
-export const dynamic = "force-dynamic";
+export const instant = false;
 
 export default async function AvailabilityPage({
   params,
