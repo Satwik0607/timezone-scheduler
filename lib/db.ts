@@ -55,3 +55,24 @@ export async function getParticipantsByRoomId(
   }
   return (data ?? []) as ParticipantRow[];
 }
+
+export async function createParticipant(
+  roomId: string,
+  name: string,
+  timezone: string
+): Promise<ParticipantRow> {
+  const { data, error } = await supabase
+    .from("participants")
+    .insert({
+      room_id: roomId,
+      name: name.trim(),
+      timezone,
+    })
+    .select()
+    .single();
+
+  if (error) {
+    throw new Error(`Failed to create participant: ${error.message}`);
+  }
+  return data as ParticipantRow;
+}

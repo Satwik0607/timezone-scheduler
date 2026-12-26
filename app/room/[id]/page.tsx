@@ -17,10 +17,6 @@ export default async function RoomPage({
   }
 
   const participants = await getParticipantsByRoomId(id);
-
-  // Build the share link from the request-independent path. We'll use a
-  // client component for the actual copy button; for display we just show
-  // the path + note. Full URL can be copied from the browser address bar.
   const sharePath = `/room/${room.id}`;
 
   return (
@@ -90,6 +86,19 @@ export default async function RoomPage({
           </div>
           <p className="mt-2 text-xs text-muted">
             Participants open this link — no login required.
+          </p>
+        </div>
+
+        {/* Join CTA (Step 13d) */}
+        <div className="mb-12">
+          <Link
+            href={`/room/${room.id}/join`}
+            className="inline-block rounded-md bg-accent px-6 py-3 text-sm font-semibold text-white hover:bg-accent-hover transition-colors"
+          >
+            Join this room
+          </Link>
+          <p className="mt-2 text-xs text-muted">
+            Participants: click here to enter your free time.
           </p>
         </div>
 
