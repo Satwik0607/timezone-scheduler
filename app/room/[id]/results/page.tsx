@@ -10,7 +10,7 @@ import { supabase } from "@/lib/supabase";
 import { computeOverlap, type ParticipantAvailability } from "@/lib/overlap";
 import ResultsView from "./results-view";
 
-export const instant = false;
+export const dynamic = "force-dynamic";
 
 export default async function ResultsPage({
   params,
