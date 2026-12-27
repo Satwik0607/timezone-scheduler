@@ -7,7 +7,7 @@ export default function Home() {
       <header className="border-b border-border">
         <div className="mx-auto max-w-5xl px-6 py-4 flex items-center justify-between">
           <span className="font-mono text-xs uppercase tracking-widest text-muted">
-            OvEL Labs
+            Timezone Scheduler
           </span>
           <Link
             href="/create"
@@ -81,7 +81,7 @@ export default function Home() {
       <footer className="border-t border-border">
         <div className="mx-auto max-w-5xl px-6 py-6 flex items-center justify-between">
           <span className="font-mono text-xs text-muted">
-            Built from first principles · OvEL Labs
+            Global teams · Local time · UTC math
           </span>
           <span className="font-mono text-xs text-muted">
             Store UTC. Display local.
