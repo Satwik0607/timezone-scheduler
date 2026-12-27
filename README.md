@@ -1,10 +1,10 @@
 <div align="center">
 
-# Global Timezone Overlap Scheduler
+# Timezone Overlap Scheduler
 
 **Find the hour that works for everyone — without the mental math.**
 
-[![Live](https://img.shields.io/badge/live-timezone--scheduler--kappa.vercel.app-C25934?style=flat-square&logo=vercel&logoColor=white)](https://timezone-scheduler-kappa.vercel.app)
+[![Live](https://img.shields.io/badge/LIVE-timezone--scheduler.ovelab.in-C25934?style=flat-square&logo=globe&logoColor=white)](https://timezone-scheduler.ovelab.in)
 [![Next.js](https://img.shields.io/badge/Next.js-16-1A1A1A?style=flat-square&logo=nextdotjs&logoColor=white)](https://nextjs.org)
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-1A1A1A?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 [![Supabase](https://img.shields.io/badge/Supabase-Postgres-1A1A1A?style=flat-square&logo=supabase&logoColor=white)](https://supabase.com)
@@ -19,7 +19,7 @@ A dead-simple timezone overlap scheduler for distributed teams.
 
 A host creates a scheduling room and shares a link. Participants open it — no login — mark the hours they're free in their local time, and the app computes the overlap across everyone's schedules, ranked by attendance and displayed in the viewer's own timezone.
 
-**Live:** [timezone-scheduler-kappa.vercel.app](https://timezone-scheduler-kappa.vercel.app)
+**Live:** [timezone-scheduler.ovelab.in](https://timezone-scheduler.ovelab.in)
 
 ---
 
@@ -103,7 +103,6 @@ Change your mind, re-submit — old rows are replaced, not duplicated. The UI st
 - **Supabase Postgres** — `ap-south-1` (Mumbai)
 - **Luxon** — all timezone conversion and DST handling
 - **Tailwind v4** — custom paper-and-ink design system (no gradients, no generic template)
-- **Vercel** — production deployment
 
 ### Schema
 
@@ -116,22 +115,6 @@ Change your mind, re-submit — old rows are replaced, not duplicated. The UI st
 Foreign keys cascade on delete. `availability_windows` enforces `check (end_utc > start_utc)` at the database level — invalid windows are rejected before they can ever exist.
 
 Row Level Security policies are in `supabase/policies.sql`.
-
----
-
-## Screenshots
-
-| Landing | Create a room |
-|---|---|
-| ![Landing](docs/landing.png) | ![Create](docs/create.png) |
-
-| Room | Availability grid |
-|---|---|
-| ![Room](docs/room.png) | ![Availability](docs/availability.png) |
-
-| Results — best slots & heatmap |
-|---|
-| ![Results](docs/results.png) |
 
 ---
 
@@ -170,8 +153,8 @@ An honest list. None of these are surprises.
 
 <div align="center">
 
-Built by **Satwik Kattimani** · [OvEL Labs](https://ovelab.in)
+*Global teams · Local time · UTC math*
 
-*Store UTC. Display local.*
+Built by **Satwik Kattimani**
 
 </div>
